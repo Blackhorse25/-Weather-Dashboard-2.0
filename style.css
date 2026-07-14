@@ -1,0 +1,611 @@
+/* ===========================
+   RESET
+=========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    background-size: cover;
+    background-position: center;
+
+    transition: background 0.6s ease-in-out;
+}
+
+/* ===========================
+   HIDDEN LABEL
+=========================== */
+
+.sr-only {
+    position: absolute;
+    left: -9999px;
+}
+
+/* ===========================
+   MAIN CARD (Updated max-width for Dashboard Layout)
+=========================== */
+
+.weather-container {
+
+    width: 100%;
+    max-width: 700px; /* v2.0 ke grids ko adjust karne ke liye thoda bada kiya hai */
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    color: #fff;
+
+    background: rgba(255,255,255,.15);
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 10px 35px rgba(0,0,0,.30);
+
+    text-align: center;
+
+    animation: fadeIn .6s ease;
+}
+
+/* ===========================
+   SEARCH
+=========================== */
+
+.search-box {
+
+    display: flex;
+    align-items: center;
+
+    background: rgba(255,255,255,.18);
+
+    border-radius: 40px;
+
+    padding: 12px 16px;
+
+    margin-bottom: 20px;
+
+    transition: .3s;
+}
+
+.search-box:focus-within {
+
+    box-shadow: 0 0 12px rgba(255,255,255,.55);
+
+}
+
+.search-box i {
+
+    font-size: 18px;
+
+}
+
+.search-box input {
+
+    flex: 1;
+
+    background: transparent;
+
+    border: none;
+
+    outline: none;
+
+    color: white;
+
+    margin-left: 10px;
+
+    font-size: 16px;
+
+}
+
+.search-box input::placeholder {
+
+    color: rgba(255,255,255,.75);
+
+}
+
+.search-box button {
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.18);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.search-box button:hover {
+
+    transform: scale(1.08);
+
+    background: rgba(255,255,255,.35);
+
+}
+
+.search-box button:active {
+
+    transform: scale(.96);
+
+}
+
+/* ===========================
+   ERROR
+=========================== */
+
+.error-msg {
+
+    background: rgba(255,0,0,.15);
+
+    color: #ffb4b4;
+
+    padding: 10px;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+
+}
+
+.hide {
+
+    display: none;
+
+}
+
+/* ===========================
+   LOADING
+=========================== */
+
+.loading {
+
+    margin: 25px 0;
+
+}
+
+.loader {
+
+    width: 45px;
+
+    height: 45px;
+
+    margin: auto;
+
+    border: 4px solid rgba(255,255,255,.25);
+
+    border-top: 4px solid white;
+
+    border-radius: 50%;
+
+    animation: spin .9s linear infinite;
+
+}
+
+.loading p {
+
+    margin-top: 12px;
+
+    font-size: 15px;
+
+}
+
+/* ===========================
+   WEATHER
+=========================== */
+
+.weather-info {
+
+    animation: fadeIn .5s;
+
+}
+
+#weather-icon {
+
+    width: 110px;
+
+    height: 110px;
+
+    margin: 5px auto 10px;
+
+}
+
+#city-name {
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+}
+
+#weather-desc {
+
+    margin-top: 8px;
+
+    font-size: 17px;
+
+    text-transform: capitalize;
+
+    opacity: .95;
+
+}
+
+.temp-box {
+
+    margin: 18px 0;
+
+    font-size: 65px;
+
+    font-weight: bold;
+
+}
+
+/* ===========================
+   DETAILS
+=========================== */
+
+.weather-details {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Desktop space utilization fix */
+    gap: 15px;
+    margin-top: 30px;
+
+}
+
+.detail-card {
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 14px 18px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,.12);
+
+    transition: .3s;
+
+}
+
+.detail-card:hover {
+
+    transform: translateY(-4px);
+
+    background: rgba(255,255,255,.20);
+
+}
+
+.detail-card i {
+
+    font-size: 26px;
+
+    margin-right: 15px;
+
+}
+
+.detail-label {
+
+    font-size: 13px;
+
+    opacity: .75;
+
+}
+
+.detail-value {
+
+    margin-top: 3px;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+}
+
+/* ===========================
+   LAST UPDATED
+=========================== */
+
+.last-updated {
+
+    margin-top: 25px;
+
+    font-size: 13px;
+
+    opacity: .8;
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes spin {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* ========================================================== */
+/* NEW VERSION 2.0 STYLES - ADDED WITHOUT INTERFERING ABOVE    */
+/* ========================================================== */
+
+/* Section Headings */
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 12px;
+    opacity: 0.9;
+    border-left: 3px solid #fff;
+    padding-left: 8px;
+}
+
+/* 9 & 10. Live Date & Dynamic Clock Box */
+.datetime-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 5px 10px;
+    font-size: 14px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+.live-date {
+    font-weight: 500;
+    opacity: 0.9;
+}
+.live-time {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* 2. Hourly Forecast (Horizontal Row) */
+.hourly-container {
+    margin-top: 30px;
+}
+.hourly-row {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 5px;
+    scroll-behavior: smooth;
+}
+/* Scrollbar custom styles */
+.hourly-row::-webkit-scrollbar {
+    height: 6px;
+}
+.hourly-row::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.hourly-row::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+.hourly-item {
+    min-width: 75px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 8px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.hourly-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+.hourly-item img {
+    width: 40px;
+    height: 40px;
+}
+
+/* 4, 5, 6, 7. Advanced Metrics Grid */
+.advanced-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+.metric-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 14px;
+    border-radius: 15px;
+    text-align: left;
+    transition: 0.3s;
+}
+.metric-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.2);
+}
+.metric-card i {
+    font-size: 24px;
+    margin-right: 12px;
+    width: 30px;
+    text-align: center;
+}
+.metric-label {
+    font-size: 12px;
+    opacity: 0.75;
+}
+.metric-value {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 1px;
+}
+.status-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    margin-top: 4px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 3. Sunrise & Sunset Container */
+.sun-times-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+.sun-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 14px;
+    border-radius: 15px;
+    text-align: left;
+}
+.sun-card i {
+    font-size: 24px;
+    margin-right: 12px;
+}
+.sun-label {
+    font-size: 12px;
+    opacity: 0.75;
+}
+.sun-value {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* 1. 5-Day Forecast Layout */
+.forecast-5day-container {
+    margin-top: 30px;
+}
+.forecast-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.forecast-day-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+.forecast-day-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+.day-name {
+    font-weight: 500;
+    width: 100px;
+    text-align: left;
+}
+.forecast-day-item img {
+    width: 40px;
+    height: 40px;
+}
+.day-temp {
+    font-weight: 600;
+    width: 60px;
+    text-align: right;
+}
+
+/* ===========================
+   MOBILE RESPONSIVENESS
+=========================== */
+
+@media (max-width:480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .weather-container {
+        padding: 22px;
+    }
+
+    /* Puraane elements responsiveness ka handle */
+    #city-name {
+        font-size: 24px;
+    }
+
+    .temp-box {
+        font-size: 52px;
+    }
+
+    #weather-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .detail-card {
+        padding: 12px 15px;
+    }
+
+    /* New Elements responsiveness */
+    .sun-times-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .datetime-box {
+        flex-direction: column;
+        gap: 4px;
+    }
+}

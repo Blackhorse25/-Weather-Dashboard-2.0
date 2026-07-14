@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Weather Dashboard v2.0</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<main class="weather-container">
+
+    <div class="search-box">
+
+        <label for="city-input" class="sr-only">
+            Enter City Name
+        </label>
+
+        <i class="fa-solid fa-location-dot"></i>
+
+        <input
+            type="text"
+            id="city-input"
+            placeholder="Enter city name..."
+            autocomplete="off"
+        >
+
+        <button
+            id="search-btn"
+            aria-label="Search Weather">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+    </div>
+
+    <div id="error-msg"
+         class="error-msg hide">
+
+        City not found. Please try again.
+
+    </div>
+
+    <div id="loading" class="loading hide">
+
+        <div class="loader"></div>
+
+        <p>Fetching Weather...</p>
+
+    </div>
+
+    <section
+        class="weather-info"
+        id="weather-info">
+
+        <div class="datetime-box">
+            <p id="live-date" class="live-date">--</p>
+            <p id="live-time" class="live-time">--</p>
+        </div>
+
+        <img
+            id="weather-icon"
+            src=""
+            alt="Weather Icon">
+
+        <h2 id="city-name">
+
+            Loading...
+
+        </h2>
+
+        <p id="weather-desc">
+
+            -
+
+        </p>
+
+        <div class="temp-box">
+
+            <span id="temperature">-</span>°C
+
+        </div>
+
+        <div class="weather-details">
+
+            <div class="detail-card">
+
+                <i class="fa-solid fa-droplet"></i>
+
+                <div>
+
+                    <p class="detail-label">
+
+                        Humidity
+
+                    </p>
+
+                    <p
+                        class="detail-value"
+                        id="humidity">
+
+                        -%
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="detail-card">
+
+                <i class="fa-solid fa-wind"></i>
+
+                <div>
+
+                    <p class="detail-label">
+
+                        Wind Speed
+
+                    </p>
+
+                    <p
+                        class="detail-value"
+                        id="wind-speed">
+
+                        -
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="detail-card">
+
+                <i class="fa-solid fa-temperature-half"></i>
+
+                <div>
+
+                    <p class="detail-label">
+
+                        Feels Like
+
+                    </p>
+
+                    <p
+                        class="detail-value"
+                        id="feels-like">
+
+                        -
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hourly-container">
+            <h3 class="section-title">Hourly Forecast</h3>
+            <div id="hourly-row" class="hourly-row">
+                </div>
+        </div>
+
+        <div class="advanced-metrics-grid">
+            
+            <div class="metric-card shadow-sm">
+                <i class="fa-solid fa-mask-face"></i>
+                <div>
+                    <p class="metric-label">Air Quality</p>
+                    <p id="aqi-value" class="metric-value">-</p>
+                    <span id="aqi-status" class="status-badge">-</span>
+                </div>
+            </div>
+
+            <div class="metric-card shadow-sm">
+                <i class="fa-solid fa-sun"></i>
+                <div>
+                    <p class="metric-label">UV Index</p>
+                    <p id="uv-value" class="metric-value">-</p>
+                    <span id="uv-status" class="status-badge">-</span>
+                </div>
+            </div>
+
+            <div class="metric-card shadow-sm">
+                <i class="fa-solid fa-eye"></i>
+                <div>
+                    <p class="metric-label">Visibility</p>
+                    <p id="visibility-value" class="metric-value">-</p>
+                </div>
+            </div>
+
+            <div class="metric-card shadow-sm">
+                <i class="fa-solid fa-gauge"></i>
+                <div>
+                    <p class="metric-label">Pressure</p>
+                    <p id="pressure-value" class="metric-value">-</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="sun-times-container">
+            <div class="sun-card">
+                <i class="fa-solid fa-heading" style="color: #ffd700; font-size: 20px;">🌅</i>
+                <div>
+                    <p class="sun-label">Sunrise</p>
+                    <p id="sunrise-time" class="sun-value">--:-- --</p>
+                </div>
+            </div>
+            <div class="sun-card">
+                <i class="fa-solid fa-heading" style="color: #ff4500; font-size: 20px;">🌇</i>
+                <div>
+                    <p class="sun-label">Sunset</p>
+                    <p id="sunset-time" class="sun-value">--:-- --</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="forecast-5day-container">
+            <h3 class="section-title">5-Day Forecast</h3>
+            <div id="forecast-list" class="forecast-list">
+                </div>
+        </div>
+
+        <p
+            id="last-updated"
+            class="last-updated">
+
+            Last Updated : --
+
+        </p>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
